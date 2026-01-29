@@ -1,0 +1,2208 @@
+﻿Chapter 12
+
+The SMRK Hamiltonian
+for General L-Functions
+Spectral Arithmetic Dynamics
+
+Beyond the Riemann Zeta Function
+Enter Yourname
+
+Abstract
+This section extends the SMRK Hamiltonian framework beyond the clas-
+sical setting of the Riemann zeta function to encompass more general L-
+functions. The objective is to investigate whether the operator-theoretic
+principles developed in the preceding sections admit natural general-
+izations that reflect broader arithmetic contexts, including Dirichlet
+L-functions and related families.
+The extension is formulated at the level of operator construction rather
+than as a direct translation of known analytic results. Instead of modify-
+ing explicit formulae by hand, the approach seeks to adapt the underlying
+operator fields, ladder structures, and arithmetic weights so that the
+resulting Hamiltonians encode the additional symmetries and arithmetic
+data associated with general L-functions. This preserves the conceptual
+integrity of the SMRK framework while allowing for greater expressive
+power.
+A central challenge addressed in this section is the incorporation of
+characters, conductors, and arithmetic twists into the operator dynamics.
+These features introduce new layers of structure that must be reflected
+both in the definition of the arithmetic state space and in the interaction
+rules of the ladder operators. The section discusses how such data can
+be embedded into the operator formalism without sacrificing analytic
+control or spectral interpretability.
+The implications of this generalization are explored at the level of traces,
+explicit formulae, and spectral programs. While the existence of a uni-
+versal operator capturing all L-functions is not assumed, the framework
+demonstrates how families of related operators may be studied within a
+common mathematical language. This perspective emphasizes structural
+relationships rather than isolated cases, aligning with the operator-field
+philosophy underlying QFM.
+The section also highlights limitations and open problems. Not all features
+of general L-functions admit immediate operator-theoretic interpretation,
+and the extension of domain and self-adjointness results remains subtle
+in more complex arithmetic settings. These challenges are presented
+
+263
+
+
+
+as intrinsic aspects of the theory, guiding future research rather than
+detracting from the coherence of the framework.
+By situating general L-functions within the SMRK operator program,
+this section demonstrates the scalability of the approach and delineates
+its current boundaries. It marks the conceptual completion of the math-
+ematical foundation developed in Part I and prepares the transition to
+computational, architectural, and applied considerations in subsequent
+parts of this compendium.
+
+1 From the Riemann Zeta Function to General L-Functions
+
+1.1 Motivation
+
+The SMRK Hamiltonian was initially formulated in direct correspondence with the arithmetic
+structure underlying the Riemann zeta function. While this setting already captures essential
+features of prime dynamics, it represents only the simplest member of a much broader family of
+arithmetic objects.
+The natural next step is to extend the construction from the Riemann zeta function to general
+L-functions. This extension is not an afterthought but a structural necessity: the operator-
+theoretic framework should be flexible enough to accommodate local data, internal symmetries,
+and representation-theoretic input.
+
+1.2 What Changes Beyond the Zeta Function
+
+The Riemann zeta function corresponds to the trivial representation at every prime. General
+L-functions introduce additional local structure:
+
+• local Euler factors with multiple parameters,
+• internal degrees of freedom indexed by representation dimension,
+• nontrivial local symmetries and phases,
+• arithmetic weights beyond simple prime powers.
+
+From the operator perspective, this means that arithmetic states can no longer be described
+solely by integers. Additional internal labels must be incorporated.
+
+1.3 Arithmetic States with Internal Structure
+
+To accommodate general L-functions, arithmetic states are extended from scalar functions ψ(n)
+to vector-valued objects
+
+ψ(n) ∈ Cd(n), (12.1)
+where the internal dimension d(n) depends on the local data attached to n.
+In the simplest cases, d(n) is constant and equal to the degree of the L-function. More generally,
+it reflects multiplicative composition of local representations.
+
+1.4 Prime Locality as a Guiding Principle
+
+A defining feature of L-functions is locality at primes. Each prime contributes an independent local
+factor to the Euler product, and global structure emerges from their multiplicative combination.
+
+264
+
+
+
+The SMRK framework respects this principle by associating to each prime p a local operator
+acting on the internal degrees of freedom. Global operators are obtained by assembling these
+local actions across all primes.
+
+1.5 Euler Products as Operator Factorizations
+
+Classically, an L-function is defined by an Eule∏r product of the form
+L(s) = Lp(s), (12.2)
+
+p
+
+where each Lp(s) encodes local arithmetic data.
+In the operator framework, this structure is mirrored by factorization of the Hamiltonian
+interaction into prime-local contributions. Each prime-shift operator is decorated with a finite-
+dimensional matrix encoding the corresponding local Euler factor.
+
+1.6 From Scalars to Matrix-Valued Prime Shifts
+
+For the Riemann zeta function, prime shifts act as scalar operators. For general L-functions,
+each prime p is associated with a matrix
+
+Ap ∈ Matd×d(C), (12.3)
+encoding local arithmetic data.
+Prime multiplication and division are accompanied by multiplication with Ap or its adjoint,
+producing a coupled arithmetic–internal dynamics.
+
+1.7 Preservation of the SMRK Core Principles
+
+Despite the added complexity, the core principles of the SMRK framework remain intact:
+• arithmetic dynamics is generated by primes,
+• interactions are local in the prime index,
+• the Hamiltonian is constructed from symmetric prime-shift combinations,
+• renormalization removes only scalar divergences.
+
+The generalization to L-functions therefore represents an enrichment rather than a conceptual
+departure.
+
+1.8 Why the Extension Is Nontrivial
+
+Extending the SMRK Hamiltonian to general L-functions introduces genuine new challenges:
+• internal spaces must be consistently assembled over composite integers,
+• prime-shift operators become matrix-valued,
+• self-adjointness requires compatibility conditions on local data,
+• trace expansions involve generalized von Mangoldt weights.
+
+These issues require careful formulation and are addressed systematically in the chapters that
+follow.
+
+265
+
+
+
+1.9 Organization of This Document
+
+The remainder of this document proceeds as follows. We first formalize Euler products and local
+arithmetic data. We then construct arithmetic Hilbert spaces with internal degrees of freedom
+and define prime-shift operators carrying local representations.
+Subsequent chapters establish renormalization, self-adjointness, spectral properties, and trace
+expansions. Special cases, including Dirichlet and automorphic L-functions, are treated explicitly.
+
+1.10 Summary
+
+This chapter has:
+• motivated the extension of the SMRK Hamiltonian beyond the zeta function,
+• identified the new arithmetic and operator-theoretic ingredients,
+• outlined the role of local prime data and internal degrees of freedom,
+• set the stage for a unified operator framework for general L-functions.
+
+The next chapter introduces Euler products and local parameter data in a form suitable for
+operator-theoretic implementation.
+
+2 Euler Products and Local Arithmetic Data
+
+2.1 Local–Global Decomposition
+
+A defining feature of L-functions is their decomposition into independent local factors indexed
+by primes. This decomposition expresses a global arithmetic object as a product of prime-local
+contributions, each encoding finite-dimensional data.
+From the operator-theoretic perspective, this locality principle dictates that the global Hamilto-
+nian must be assembled from prime-indexed building blocks, with no direct coupling between
+distinct primes.
+
+2.2 General Euler Factors
+
+Let L(s) be an L-function of degree d. Its Eule∏r product is written formally as
+
+L(s) = Lp(s), (12.4)
+p
+
+where each local factor takes the form (
+Lp(s) = det I −Ap p−s)−1
+
+. (12.5)
+
+Here Ap ∈ Matd×d(C) is a matrix encoding the local arithmetic data at the prime p.
+
+2.3 Local Parameters and Eigenvalues
+
+The matrix Ap is assumed to be diagonalizable over C with eigenvalues
+
+{αp,1, . . . , αp,d}. (12.6)
+
+266
+
+
+
+In these terms, the local factor admits the expansion
+
+∏d (
+Lp(s) 1− α −s)= −1
+
+p,jp . (12.7)
+j=1
+
+The parameters αp,j play the role of local spectral data and govern the contribution of prime
+powers in explicit formulae.
+
+2.4 Ramified and Unramified Primes
+
+For most primes, the local data are unramified and satisfy uniform bounds on αp,j . A finite set
+of primes may be ramified, at which the local factor deviates from the generic form.
+In the SMRK framework, ramified primes are treated by modifying the corresponding local
+operators without altering the global structure. Since only finitely many primes are affected, this
+does not influence renormalization or asymptotic spectral properties.
+
+2.5 Multiplicativity and Composite Integers
+
+Local data at primes determine arithmetic dat∏a at composite integers via multiplicativity. For
+an integer
+
+n = pνp , (12.8)
+p
+
+the associated local space is constructed as a tensor product over primes dividing n.
+This multiplicative assembly ensures consistency between prime-local operators and global
+arithmetic states.
+
+2.6 Generalized von Mangoldt Functions
+
+Associated with the local parameters αp,j is a generalized von Mangoldt function defined by
+
+∑d
+ΛL(pm) := αmp,j log p, (12.9)
+
+j=1
+
+and extended by zero to integers that are not prime powers.
+These weights replace the classical von Mangoldt function in trace expansions and explicit
+formulae.
+
+2.7 Local Admissibility Conditions
+
+For the operator construction to be well defined, the local data must satisfy basic admissibility
+conditions:
+
+• boundedness of αp,j uniformly in p,
+• compatibility with adjoint operations,
+• finite-dimensionality of local spaces.
+
+These conditions ensure that prime-shift operators decorated with local matrices are uniformly
+form-bounded and admit a common renormalization scheme.
+
+267
+
+
+
+2.8 Operator Interpretation of Euler Factors
+
+In the SMRK framework, Euler factors are not treated as analytic objects but as operator-
+theoretic data. Each factor Lp(s) corresponds to a local interaction term acting on internal
+degrees of freedom and coupled to arithmetic prime shifts.
+The determinant structure of Lp(s) is reflected in traces over the internal spaces associated with
+prime-power loops.
+
+2.9 Universality of the Local Data Formalism
+
+The formalism introduced here applies uniformly to:
+• Dirichlet L-functions,
+
+• Artin L-functions,
+
+• automorphic L-functions,
+
+• finite products and twists thereof.
+Only the specification of the local matrices Ap changes; the global operator architecture remains
+fixed.
+
+2.10 Summary
+
+In this chapter we have:
+• introduced general Euler products in operator-ready form,
+
+• described local arithmetic parameters and eigenvalues,
+
+• defined generalized von Mangoldt functions,
+
+• explained multiplicative assembly over composite integers,
+
+• established admissibility conditions for local data.
+The next chapter constructs arithmetic Hilbert spaces carrying internal degrees of freedom
+compatible with this local–global structure.
+
+3 Arithmetic Hilbert Spaces with Internal Degrees of Freedom
+
+3.1 Motivation
+
+To accommodate general L-functions, arithmetic states must carry internal degrees of freedom
+reflecting local representation data at primes. This chapter constructs arithmetic Hilbert spaces
+that combine multiplicative structure in the integer variable with finite-dimensional internal
+spaces.
+The construction preserves the core SMRK principle: arithmetic dynamics is driven by prime
+shifts, while internal structure evolves locally at each prime.
+
+268
+
+
+
+3.2 Local Internal Spaces
+
+Fix an L-function of degree d. To each prime p we associate a finite-dimensional complex vector
+space
+
+V ∼= Cdp , (12.10)
+carrying the local arithmetic data encoded by the matrix Ap.
+At unramified primes, these spaces are canonically identified. At ramified primes, Vp may differ,
+but only finitely many such primes occur.
+
+3.3 Internal Spaces for Composite Integers
+
+For a positive integer ∏
+n = pνp , (12.11)
+
+p
+
+we define the associated internal space by the⊗tensor product
+
+Vn := V⊗νp
+p . (12.12)
+
+p|n
+
+This definition reflects the multiplicative assembly of local data and ensures compatibility with
+Euler products.
+
+3.4 Arithmetic States
+
+An arithmetic state is a collection
+
+ψ = {ψ(n)}n≥1, ψ(n) ∈ Vn, (12.13)
+
+with finite norm defined below.
+Such states may be viewed as vector-valued arithmetic functions equipped with a prime-
+factorization-dependent internal structure.
+
+3.5 Inner Product and Norm
+
+The arithmetic Hilbert space HL is defined by the inner product
+∑
+
+⟨ψ, ϕ⟩ := 1 ⟨ψ(n), ϕ(n)⟩V ,
+n n (12.14)
+
+n≥1
+
+where the inner product on Vn is induced from the tensor product of the local spaces.
+The weight 1/n ensures compatibility with multiplicative shifts and guarantees that prime-shift
+operators admit simple adjoint relations.
+
+3.6 Dense Subspace and Core
+
+The set of arithmetic states with finite support in n and finite-dimensional support in internal
+indices forms a dense subspace of HL.
+This subspace serves as a common invariant core for all operators introduced in subsequent
+chapters.
+
+269
+
+
+
+3.7 Canonical Identification of Tensor Factors
+
+For integers n and m with coprime factorizations, the internal spaces satisfy
+
+V ∼
+nm = Vn ⊗ Vm. (12.15)
+
+This canonical identification is essential for defining prime-shift operators that act consistently
+across composite integers.
+
+3.8 Normalization Conventions
+
+The choice of inner product on each Vp is fixed so that the local matrices Ap act as bounded
+operators with uniformly controlled norms.
+This normalization ensures that global operators constructed from prime-local data are uniformly
+form-bounded.
+
+3.9 Comparison with the Scalar Case
+
+When d = 1 and Ap = 1 for all primes, the internal spaces Vn reduce to C for all n. In this case,
+HL coincides with the arithmetic Hilbert space used for the Riemann zeta function.
+Thus the present construction is a strict generalization of the scalar SMRK setting.
+
+3.10 Structural Properties
+
+The arithmetic Hilbert space with internal degrees of freedom satisfies:
+• separability,
+• multiplicative tensor-factor structure,
+• compatibility with prime shifts,
+• existence of a natural dense core.
+
+These properties form the foundation for defining Hamiltonians and trace objects in the generalized
+setting.
+
+3.11 Summary
+
+In this chapter we have:
+• constructed arithmetic Hilbert spaces with internal structure,
+• defined arithmetic states as vector-valued functions,
+• established the weighted inner product,
+• ensured multiplicative compatibility across primes,
+• related the construction to the scalar SMRK case.
+
+The next chapter defines prime-shift operators decorated with local representations acting on
+these spaces.
+
+270
+
+
+
+4 Prime-Shift Operators with Local Representations
+
+4.1 Purpose of Prime-Shift Operators
+
+Prime-shift operators generate arithmetic dynamics by implementing multiplication and division
+by primes. In the generalized L-function setting, these shifts must be decorated with local
+representation data acting on internal degrees of freedom.
+This chapter defines such operators and establishes their fundamental algebraic and adjoint
+properties.
+
+4.2 Multiplicative Prime Shifts
+
+Let p be a prime. The multiplicative prim{e-shift operator Sp acts on arithmetic states by
+
+(Spψ)(n) := Ap ψ(n/p), p | n, (12.16)
+0, otherwise.
+
+Here Ap acts on the internal space Vn/p and is transported to Vn via the canonical tensor
+identification.
+
+4.3 Divisive Prime Shifts
+
+The divisive prime-shift operator Tp acts by
+
+(Tpψ)(n) := ψ(pn), (12.17)
+
+where the internal space Vpn is identified with Vp ⊗ Vn.
+In this action, no matrix multiplication is applied; the internal structure is extended by tensoring
+with the identity on Vp.
+
+4.4 Adjoint Relations
+
+With respect to the weighted inner product on HL, the operators Sp and Tp satisfy
+
+S∗
+p = 1
+
+T (A)
+p , (12.18)
+
+p
+
+where (A)
+Tp denotes the divisive shift followed by application of A∗
+
+p on the appropriate internal
+factor.
+This relation generalizes the scalar adjoint identity and ensures symmetric construction of the
+Hamiltonian.
+
+4.5 Boundedness Properties
+
+Under the admissibility assumptions on the local matrices Ap, the operators Sp and Tp are
+bounded on the dense core of finitely supported arithmetic states.
+Moreover, their operator norms grow at most polynomially in p, which is sufficient for form-
+boundedness after weighting by 1/p.
+
+271
+
+
+
+4.6 Commutation Relations
+
+For distinct primes p and q, the prime-shift operators commute:
+
+SpSq = SqSp, TpTq = TqTp, SpTq = TqSp. (12.19)
+
+These relations reflect the independence of prime factors and ensure consistency of multiplicative
+assembly.
+
+4.7 Local Noncommutativity
+
+For a fixed prime p, the operators Sp and Tp do not commute. Their noncommutativity encodes
+local arithmetic curvature associated with the prime p and is controlled by the local matrix Ap.
+This local structure plays a key role in trace expansions and curvature identities.
+
+4.8 Ramified Primes
+
+At ramified primes, the definition of Ap and the identification of internal spaces may differ from
+the unramified case. Since only finitely many primes are ramified, these modifications introduce
+only finite-rank perturbations.
+Such perturbations do not affect renormalization, self-adjointness, or asymptotic spectral proper-
+ties.
+
+4.9 Consistency with Multiplicativity
+
+The definitions of Sp and Tp are compatible with multiplicativity in the sense that their combined
+action on composite integers respects the tensor-product structure of internal spaces.
+This consistency ensures that global arithmetic dynamics is entirely determined by prime-local
+data.
+
+4.10 Reduction to the Scalar Case
+
+When all local matrices Ap are equal to the identity, the decorated prime-shift operators reduce
+to the scalar shifts used in the zeta-function case.
+Thus the present construction is a strict generalization of the original SMRK prime-shift operators.
+
+4.11 Summary
+
+In this chapter we have:
+• defined prime-shift operators carrying local representation data,
+• established their adjoint and boundedness properties,
+• analyzed their commutation relations,
+• treated the role of ramified primes,
+• connected the construction to the scalar SMRK case.
+
+The next chapter defines the generalized SMRK Hamiltonian for L-functions using these opera-
+tors.
+
+272
+
+
+
+5 Definition of the SMRK Hamiltonian for General L-Functions
+
+5.1 Guiding Principles
+
+The construction of the SMRK Hamiltonian for general L-functions follows the same principles
+as in the scalar case:
+
+• arithmetic dynamics is generated by prime shifts,
+• interactions are local in the prime index,
+• symmetry between multiplication and division by primes is enforced,
+• divergences arise only from infinite prime sums and are removable by renormalization.
+
+The presence of internal degrees of freedom modifies the operator structure but not the underlying
+philosophy.
+
+5.2 Formal Definition
+
+The formal SMRK Hamiltonian associated with an L-function is defined by
+∑ 1( )
+
+HL := Sp + S∗ + 2 2
+p p VL, (1 . 0)
+
+p∈P
+
+where Sp denotes the decorated prime-shift operator defined previously, and VL is a diagonal
+potential acting on arithmetic states.
+
+5.3 Diagonal Potential
+
+The diagonal potential VL encodes generalized von Mangoldt weights and logarithmic confinement:
+( )
+
+(VLψ)(n) := αΛL(n) + β logn ψ(n). (12.21)
+
+Here ΛL denotes the generalized von Mangoldt function associated with the local parameters αp,j ,
+and α, β are real constants controlling the relative strength of arithmetic forcing and confinement.
+
+5.4 Symmetric Prime Interaction
+
+The combination Sp+S∗
+p ensures that the prime interaction is symmetric and formally self-adjoint.
+
+This symmetry is essential for constructing a self-adjoint realization of the Hamiltonian.
+In contrast, unsymmetrized prime shifts would generate irreversible arithmetic flows and are
+therefore excluded.
+
+5.5 Domain of Definition
+
+The operator HL is initially defined on the dense core of finitely supported arithmetic states with
+finite internal support.
+On this domain, all sums over primes are finite and the action of HL is well defined.
+
+273
+
+
+
+5.6 Divergence of the Prime Sum
+
+As in the scalar case, the sum over primes in the definition of HL diverges when taken over all
+primes. This divergence arises from the accumulation of infinitely many weak prime interactions
+and is independent of the internal representation data.
+The divergence is scalar in form sense and therefore removable by renormalization.
+
+5.7 Quadratic Form Associated with the Hamiltonian
+
+To prepare for renormalization, we∑introduce the quadratic form
+1( )
+
+qL(ψ, ϕ) := ⟨Spψ, ϕ⟩+ ⟨S∗ψ, ϕ⟩
+p p + ⟨VLψ, ϕ⟩, (12.22)
+
+p∈P
+
+initially defined on the dense core.
+This form captures the essential features of the formal Hamiltonian while providing a suitable
+framework for analytic control.
+
+5.8 Hermiticity
+
+Using the adjoint relations established previously, one verifies that
+
+qL(ψ, ϕ) = qL(ϕ, ψ) (12.23)
+
+for all ψ and ϕ in the domain.
+Thus the quadratic form is Hermitian, even though the formal operator sum is divergent.
+
+5.9 Reduction to the Scalar Case
+
+When the degree d = 1 and all local matrices Ap are trivial, the Hamiltonian HL reduces exactly
+to the original SMRK Hamiltonian associated with the Riemann zeta function.
+This confirms that the generalized construction is a true extension of the scalar framework.
+
+5.10 Interpretation
+
+The SMRK Hamiltonian for general L-functions describes arithmetic dynamics on a state space
+enriched by internal representation data. Prime shifts transport both arithmetic position and
+internal state, while the diagonal potential imposes logarithmic confinement and arithmetic
+forcing.
+This operator encodes, in a single object, the global arithmetic content of the underlying
+L-function.
+
+5.11 Summary
+
+In this chapter we have:
+• defined the formal SMRK Hamiltonian for general L-functions,
+• introduced the diagonal potential with generalized von Mangoldt weights,
+• analyzed symmetry and divergence of the prime interaction,
+
+274
+
+
+
+• formulated the associated quadratic form,
+• related the construction to the scalar case.
+
+The next chapter performs renormalization and constructs a self-adjoint realization of the
+Hamiltonian.
+
+6 Renormalization and Self-Adjointness
+
+6.1 Need for Renormalization
+
+The formal SMRK Hamiltonian for general L-functions contains an infinite sum over prime-
+indexed interactions. As in the scalar case, this sum diverges in operator norm and cannot be
+interpreted directly as a self-adjoint operator.
+The divergence originates from the accumulation of infinitely many weak prime interactions and
+is independent of the internal representation data. Consequently, renormalization is unavoidable.
+
+6.2 Prime Cutoff and Truncated Hamiltonians
+
+Let P ≥ 2 be a prime cutoff. We define th∑e truncated Hamiltonian by
+1( )
+
+HL,P := Sp + S∗ V ,
+p∈P p
+
+p + L (12.24)
+p≤P
+
+initially defined on the dense core of finitely supported arithmetic states.
+For each fixed P , the operator HL,P is symmetric and well defined.
+
+6.3 Associated Quadratic Forms
+
+Rather than working directly with o∑perators, we consider the quadratic forms
+1( )
+
+qL,P (ψ, ϕ) := ⟨Spψ, ϕ⟩+ ⟨S∗
+pψ, ϕ⟩ + ⟨VLψ, ϕ⟩. (12.25)
+
+p∈P p
+p≤P
+
+Each form qL,P is densely defined and Hermitian on the core.
+
+6.4 Divergent Scalar Contribution
+
+Estimates analogous to those in the scalar case show that the prime-shift contribution to qL,P [ψ]
+grows proportionally to ∑ 1
+
+√ ∥ψ∥2. (12.26)
+p
+
+p≤P
+
+This divergence is scalar in form sense and does not depend on the internal degrees of freedom.
+
+6.5 Renormalized Quadratic Forms
+
+We define the renormalized quadratic form by
+
+q̃L,P (ψ, ϕ) := qL,P (ψ, ϕ)− C(P )⟨ψ, ϕ⟩, (12.27)
+
+275
+
+
+
+where the renormalization constant C(P ) is chosen to cancel the divergent scalar contribution.
+The precise choice of C(P ) is not unique; different choices differ by finite constants and lead to
+unitarily equivalent operators.
+
+6.6 Uniform Form Bounds
+
+There exists a reference quadratic form q0, incorporating logarithmic confinement, such that for
+every ε > 0 there exists Kε > 0 satisfying
+
+|q̃L,P (ψ,ψ)| ≤ ε q0[ψ] +Kε∥ψ∥2 (12.28)
+
+uniformly in P .
+This establishes that the interaction term is relatively form-bounded with relative bound zero.
+
+6.7 Existence of the Limit Form
+
+The uniform bounds imply that the family {q̃L,P }P is Cauchy in the sense of quadratic forms.
+Consequently, there exists a limiting quadratic form
+
+q̃L := lim q̃L,P (12.29)
+P→∞
+
+defined on the same form domain as q0.
+The limiting form is closed, densely defined, and bounded from below.
+
+6.8 Self-Adjoint Hamiltonian
+
+By the representation theorem for closed quadratic forms, there exists a unique self-adjoint
+operator H̃L such that
+
+q̃L(ψ, ϕ) = ⟨H̃Lψ, ϕ⟩ (12.30)
+
+for all ψ in the operator domain and all ϕ in the form domain.
+The operator H̃L is bounded from below and generates a strongly continuous unitary time
+evolution.
+
+6.9 Identification with the Formal Hamiltonian
+
+On the dense core of finitely supported arithmetic states, the action of H̃L coincides with that of
+the formal Hamiltonian HL up to an additive constant arising from renormalization.
+This constant produces a uniform spectral shift and has no effect on spectral spacings or trace
+identities.
+
+6.10 Stability under Local Data Variation
+
+Since renormalization removes only a scalar divergence, the construction of H̃L is stable under
+variation of the local matrices Ap, provided they satisfy the admissibility conditions.
+In particular, changing finitely many local factors produces only finite-rank perturbations.
+
+276
+
+
+
+6.11 Summary
+
+In this chapter we have:
+• introduced prime-cutoff Hamiltonians,
+• identified and removed the scalar divergence,
+• established uniform quadratic-form bounds,
+• constructed a limiting closed form,
+• obtained a self-adjoint SMRK Hamiltonian for general L-functions.
+
+The next chapter analyzes spectral properties and compactness of the resulting operator.
+
+7 Spectral Properties and Compactness
+
+7.1 Preliminaries
+
+Let H̃L denote the self-adjoint SMRK Hamiltonian associated with a general L-function, con-
+structed in the previous chapter. By construction, H̃L is bounded from below and defined via a
+closed quadratic form on the arithmetic Hilbert space with internal degrees of freedom.
+All spectral statements in this chapter are understood modulo the additive renormalization
+constant.
+
+7.2 Reference Operator and Confinement
+
+The reference quadratic form q0 incorporates a logarithmic confining potential of the form
+∑
+
+q0[ψ] = (1 + log2 n) ∥ψ(n)∥2 1
+. (12.31)
+
+n≥1 n
+
+This confinement suppresses delocalization in the arithmetic variable and plays the role of an
+effective potential growing at infinity.
+
+7.3 Compactness of the Resolvent
+
+Let H0 denote the self-adjoint operator associated with q0. Since the confining term diverges as
+n→∞, the resolvent (H0 + i)−1 is compact.
+The difference H̃L−H0 is relatively form-bounded with relative bound zero. By standard results
+in spectral theory, compactness of the resolvent is preserved under such perturbations.
+Therefore, the resolvent
+
+(H̃L + i)−1 (12.32)
+is compact on the arithmetic Hilbert space.
+
+7.4 Pure Point Spectrum
+
+Compactness of the resolvent implies that the spectrum of H̃L consists entirely of isolated
+eigenvalues of finite multiplicity.
+
+277
+
+
+
+There is no continuous or residual spectrum. The eigenvalues form a sequence
+
+σ(H̃L) = {λk}k≥1, λk → +∞ as k →∞. (12.33)
+
+7.5 Eigenfunction Regularity
+
+Let ψk be an eigenfunction associated with the eigenvalue λk. Since ψk lies in the form domain
+of q0, it satisfies ∑
+
+log2 n ∥ψk(n)∥2 1
+<∞. (12.34)
+
+n≥1 n
+
+Thus eigenfunctions are localized in the logarithmic variable and decay rapidly at large arithmetic
+scales.
+
+7.6 Growth of Eigenvalues
+
+The confining nature of the reference operator provides a comparison principle for the asymptotic
+growth of eigenvalues.
+Under the change of variables x = logn, the operator H0 becomes unitarily equivalent to a one-
+dimensional Schrödinger operator with quadratic confinement. Standard Weyl-type arguments
+then imply quadratic growth of eigenvalues:
+
+c1k
+2 ≤ λk ≤ c2k
+
+2 (12.35)
+
+for sufficiently large k and positive constants c1, c2.
+
+7.7 Internal Degrees of Freedom
+
+The presence of finite-dimensional internal spaces does not alter compactness or discreteness of
+the spectrum. Internal multiplicities are absorbed into the finite multiplicity of eigenvalues.
+Thus the essential spectral behavior is governed by arithmetic confinement rather than representation-
+theoretic complexity.
+
+7.8 Spectral Decomposition
+
+The spectral theorem yields the expansion ∑
+H̃L = λk |ψk⟩⟨ψk|, (12.36)
+
+k≥1
+
+with convergence in the strong operator topology.
+This decomposition underlies all trace and resolvent constructions in subsequent chapters.
+
+7.9 Stability under Local Perturbations
+
+Finite modifications of local data at ramified primes correspond to finite-rank perturbations of
+H̃L. Such perturbations do not affect compactness of the resolvent or the asymptotic growth of
+eigenvalues.
+Therefore, the spectral properties established here are stable under admissible variations of local
+arithmetic data.
+
+278
+
+
+
+7.10 Summary
+
+In this chapter we have:
+• established compactness of the resolvent,
+• shown that the spectrum is purely discrete,
+• analyzed eigenfunction localization,
+• derived quadratic growth of eigenvalues,
+• demonstrated stability under internal and local perturbations.
+
+The next chapter introduces trace objects and generalized von Mangoldt weights for general
+L-functions.
+
+8 Trace Objects and Generalized von Mangoldt Functions
+
+8.1 Purpose of Trace Objects
+
+Trace objects provide the principal bridge between the spectral data of the SMRK Hamiltonian
+and arithmetic structures encoded by general L-functions. In the operator-theoretic framework,
+traces replace Dirichlet series and contour integrals as the primary analytic tools.
+This chapter introduces the relevant trace objects and explains how generalized von Mangoldt
+functions emerge naturally from their arithmetic expansions.
+
+8.2 Spectral Traces
+
+Let H̃L be the self-adjoint SMRK Hamiltonian constructed previously. For a suitable test
+function f : R → C with sufficient decay, the o∑perator f(H̃L) is trace class and admits the
+spectral expansion
+
+Tr f(H̃L) = f(λk), (12.37)
+k≥1
+
+where {λk} are the eigenvalues of H̃L.
+
+8.3 Heat Kernel Trace
+
+A fundamental example is the heat kernel trace, defin∑ed for t > 0 by
+
+KL(t) := Tr e−tH̃L = e−tλk . (12.38)
+k≥1
+
+Quadratic growth of the eigenvalues guarantees convergence for all positive t. The heat kernel
+encodes global spectral information and admits both short-time and long-time asymptotic regimes.
+
+8.4 Resolvent Trace
+
+For complex z with nonzero imaginary part, the resolvent trace is defined by
+∑
+
+RL(z) := Tr (H̃L − z)−1 = 1
+. (12.39)
+
+λ − z
+k≥1 k
+
+279
+
+
+
+This function is analytic away from the real axis and serves as a generating object for trace
+identities via contour integration.
+
+8.5 Weighted Trace Constructions
+
+To extract arithmetic information, traces are combined with diagonal weight operators. For real
+s > 0, define
+
+(Wsψ)(n) := n−sψ(n). (12.40)
+For s > 1/2, the operator Ws is Hilbert–S(chmidt, and w) eighted traces of the form
+
+Tr Wsf(H̃L)Ws (12.41)
+are well defined for a broad class of test functions f .
+
+8.6 Spectral Expansion of Weighted Traces
+
+Using the spectral decomp(osition of H̃L), one∑obtains ∑
+Tr Wsf(H̃L)Ws = f(λk) n−2s∥ψ 2
+
+k(n)∥ . (12.42)
+k≥1 n≥1
+
+The inner sum defines a spectral weight capturing the arithmetic distribution of the eigenfunction
+ψk.
+
+8.7 Arithmetic Expansion Strategy
+
+An alternative evaluation of trace objects proceeds by expanding the operator f(H̃L) in terms of
+the prime-shift structure of the Hamiltonian.
+Closed arithmetic paths, formed by sequences of prime multiplications and divisions that return
+to the same integer, contribute to the trace. Each such path is naturally associated with a prime
+power.
+
+8.8 Emergence of Generalized von Mangoldt Functions
+
+Evaluating the contribution of a prime power pm yields weights proportional to
+∑d
+
+αmp,j log p = ΛL(pm), (12.43)
+j=1
+
+where {αp,j} are the local parameters of the L-function.
+Thus the generalized von Mangoldt function arises as the natural coefficient governing prime-power
+contributions in trace expansions.
+
+8.9 Heat Kernel Expansion
+
+At the level of the heat kernel trace, the arithmetic∑exp∑ansion takes the schematic form
+KL(t) ∼ (smooth background) + Λ m
+
+L(p ) e−tm log p, (12.44)
+p∈Pm≥1
+
+up to normalization factors and smoothing determined by the confining potential.
+This structure mirrors the prime side of classical explicit formulae.
+
+280
+
+
+
+8.10 Universality of the Construction
+
+The appearance of generalized von Mangoldt functions is independent of the specific choice of
+trace object. Heat kernels, resolvents, and smoothed spectral zeta functions all produce the same
+prime-power weights.
+This universality reflects the intrinsic encoding of arithmetic data in the prime-shift operators
+rather than in analytic continuation procedures.
+
+8.11 Interpretation
+
+In the SMRK framework, generalized von Mangoldt functions are not inserted by hand. They
+emerge dynamically as the weights of closed arithmetic loops generated by the Hamiltonian.
+Trace objects therefore provide a direct operator-theoretic realization of arithmetic explicit-
+formula structures for general L-functions.
+
+8.12 Summary
+
+In this chapter we have:
+• introduced spectral and weighted trace objects,
+• derived their spectral expansions,
+• developed arithmetic expansions via prime-shift dynamics,
+• identified generalized von Mangoldt functions as prime-power weights,
+• established universality across different trace constructions.
+
+The next chapter uses these trace objects to derive explicit-formula interfaces for general L-
+functions.
+
+9 Explicit Formula Interface for General L-Functions
+
+9.1 Objective
+
+The purpose of this chapter is to derive explicit arithmetic–spectral identities for general L-
+functions within the SMRK framework. These identities play the role of explicit formulae: they
+relate weighted sums over spectral data of a self-adjoint operator to weighted sums over prime
+powers governed by generalized von Mangoldt functions.
+Unlike classical approaches, no analytic continuation of Dirichlet series is assumed. All identities
+arise from operator-theoretic trace calculus.
+
+9.2 Test Functions and Functional Calculus
+
+Let f : R → C be a smooth test function with sufficient decay at infinity. By the functional
+calculus for self-adjoint operators, the operator f(H̃L) is trace class.
+Its trace admits the spectral representation ∑
+
+Tr f(H̃L) = f(λk), (12.45)
+k≥1
+
+281
+
+
+
+where {λk} are the eigenvalues of H̃L.
+The goal is to compute this trace in an alternative, arithmetic form.
+
+9.3 Resolvent-Based Representation
+
+A convenient starting point is the Cauchy integral representation
+
+1 ∫
+f(H̃ −1
+
+L) = 2 f(z) (H̃L − z) dz, (12.46)
+πi Γ
+
+where Γ is a contour enclosing the spectrum.
+Taking traces yields
+
+1 ∫
+Tr f(H̃L) = 2 f(z)RL(z) dz, (12.47)
+
+πi Γ
+
+with RL(z) the resolvent trace.
+
+9.4 Large-Parameter Expansion of the Resolvent
+
+For large |z|, the resolvent admits the expansion
+( )m
+
+(H̃ −1
+L − z) = −1 ∑ H̃L
+
+. (12.48)
+z
+m≥0 z
+
+Substituting this expansion into the contour integral and interchanging summation and integration
+produces an asymptotic expansion of the trace in inverse powers of z.
+Each term involves traces of powers of the Hamiltonian, which may be evaluated using its
+prime-shift structure.
+
+9.5 Closed Arithmetic Paths
+
+Powers of the Hamiltonian expand into sums over products of decorated prime-shift operators.
+Only closed arithmetic paths contribute to the trace.
+Such paths correspond to finite sequences of prime multiplications and divisions whose net effect
+on the arithmetic variable is trivial. Each closed path is canonically associated with a prime
+power pm.
+
+9.6 Prime-Power Contributions
+
+Evaluating the contribution of a closed path associated with pm yields a weight proportional to
+
+∑d
+αmp,j log p = ΛL(pm), (12.49)
+
+j=1
+
+where {αp,j} are the local parameters of the L-function.
+Thus generalized von Mangoldt functions govern the prime-power side of the explicit formula.
+
+282
+
+
+
+9.7 Explicit Formula Structure
+
+Collecting contributions ∑yields an identity of∑the∑schematic form
+f(λk) = B(f) + ΛL(pm) f̂(m log p), (12.50)
+
+k≥1 p∈Pm≥1
+
+where B(f) denotes a smooth background term and f̂ is a transform of the test function
+determined by the chosen trace object.
+This identity constitutes the explicit formula interface for general L-functions.
+
+9.8 Comparison with Classical Explicit Formulae
+
+The structure mirrors that of classical explicit formulae:
+• spectral sums replace sums over zeros of L-functions,
+• prime-power sums appear with generalized von Mangoldt weights,
+• test functions and their transforms mediate the correspondence.
+
+The essential distinction is foundational: the SMRK formula arises from a self-adjoint operator
+rather than from analytic continuation of a Dirichlet series.
+
+9.9 Stability under Renormalization
+
+Renormalization introduces only an additive scalar shift in the spectrum. Since explicit formulae
+involve trace differences or test functions with sufficient decay, they are invariant under such
+shifts.
+Therefore, the explicit formula interface is intrinsic to the SMRK Hamiltonian and independent
+of regularization choices.
+
+9.10 Scope and Limitations
+
+The explicit formula interface derived here:
+• applies uniformly to broad classes of L-functions,
+• does not assume functional equations or analytic continuation,
+• does not identify SMRK eigenvalues with classical zero sets.
+
+It should be viewed as an operator-theoretic analogue rather than a replacement of classical
+explicit formulae.
+
+9.11 Summary
+
+In this chapter we have:
+• derived explicit arithmetic–spectral identities from trace calculus,
+• identified generalized von Mangoldt functions as prime-power weights,
+• established a direct analogy with classical explicit formulae,
+• demonstrated invariance under renormalization.
+
+283
+
+
+
+The next chapter analyzes functional-equation analogues and symmetry principles for general
+L-functions within the SMRK framework.
+
+10 Functional Equation and Gauge Symmetry
+
+10.1 Motivation
+
+In classical analytic number theory, the functional equation of an L-function expresses a deep
+duality relating values at complementary arguments. Within the SMRK framework, no analytic
+continuation is assumed. Instead, functional-equation-like behavior must arise from intrinsic
+operator symmetries.
+This chapter identifies the relevant symmetries of the generalized SMRK Hamiltonian and
+explains how they induce functional-equation analogues at the level of trace identities.
+
+10.2 Logarithmic Inversion
+
+The arithmetic variable admits a natural logarithmic parametrization x = logn. In this represen-
+tation, inversion corresponds to reflection
+
+x 7→ −x. (12.51)
+
+At the operator level, this transformation is implemented by a unitary involution I acting on
+arithmetic states, defined abstractly by its action on the logarithmic variable.
+
+10.3 Gauge Action on Internal Degrees of Freedom
+
+General L-functions carry local representation data at each prime. This introduces a natural
+gauge freedom: internal bases at different primes may be independently rotated without altering
+arithmetic content.
+Formally, let Up be a unitary operator acting on the local space Vp. Gauge transformations act
+on arithmetic states by
+
+⊗ 
+ψ(n) 7→ U⊗νp
+
+p ψ(n), (12.52)
+p|n
+
+where n = ∏
+p p
+
+νp .
+
+10.4 Gauge Covariance of Prime Shifts
+
+The decorated prime-shift operators transform covariantly under local gauge transformations.
+Specifically,
+
+Sp 7→ Up Sp U
+−1
+p , S∗
+
+p 7→ Up S
+∗
+p U
+
+−1
+p . (12.53)
+
+Consequently, the symmetric combination Sp + S∗
+p is gauge invariant. This invariance ensures
+
+that the SMRK Hamiltonian depends only on gauge-invariant local data.
+
+10.5 Inversion Symmetry of the Prime Interaction
+
+Under logarithmic inversion, multiplication and division by primes are exchanged. This induces
+the transformation
+
+ISpI−1 = S∗
+p , IS∗
+
+pI−1 = Sp. (12.54)
+
+284
+
+
+
+As a result, the prime interaction te(rm in the)Hamiltonian is invariant under inversion:
+
+I Sp + S∗ −1
+p I = Sp + S∗
+
+p . (12.55)
+
+10.6 Diagonal Potential and Symmetry Breaking
+
+The diagonal potential contains a logarithmic term logn, which is odd under inversion in the
+logarithmic variable. This term therefore breaks exact inversion symmetry.
+The symmetry breaking is controlled and essential for confinement. It plays a role analogous to
+a linear perturbation in a symmetric confining potential.
+
+10.7 Functional Equation Analogue
+
+Combining inversion symmetry of the prime interaction with gauge invariance yields identities of
+the form
+
+Tr f(H̃L) = Tr (Ff)(H̃L), (12.56)
+where F denotes a transform intertwining inversion in the logarithmic variable with internal
+gauge action.
+These identities serve as functional-equation analogues within the SMRK framework. They are
+exact at the operator level and do not rely on analytic continuation.
+
+10.8 Gauge-Invariant Trace Objects
+
+All trace objects introduced previously are invariant under local gauge transformations. In
+particular, weighted resolvent traces and heat kernel traces depend only on the eigenvalues of
+local matrices Ap, not on their choice of basis.
+This invariance reflects the representation-theoretic nature of the arithmetic data and ensures
+consistency across different realizations of the same L-function.
+
+10.9 Spectral Duality
+
+The inversion symmetry induces a duality between spectral contributions associated with large
+and small arithmetic scales. At the level of trace expansions, this duality pairs prime-power
+contributions in a manner reminiscent of classical functional equations.
+While no direct relation between spectral parameters and complex arguments of L-functions is
+asserted, the structural analogy is exact.
+
+10.10 Stability under Renormalization
+
+Renormalization introduces only a scalar spectral shift. Since both inversion symmetry and
+gauge invariance act through unitary conjugation, all functional-equation analogues derived here
+are invariant under renormalization.
+
+10.11 Summary
+
+In this chapter we have:
+• identified logarithmic inversion as a fundamental symmetry,
+
+285
+
+
+
+• introduced local gauge transformations on internal spaces,
+
+• established gauge covariance of prime-shift operators,
+
+• derived functional-equation analogues from operator symmetries,
+
+• demonstrated stability under renormalization.
+The next chapter applies this framework to Dirichlet L-functions as a concrete and instructive
+special case.
+
+11 Dirichlet L-Functions
+
+11.1 Role as a Canonical Test Case
+
+Dirichlet L-functions provide the simplest nontrivial generalization of the Riemann zeta function.
+They introduce genuine local phases while retaining a scalar internal structure. As such, they
+serve as an ideal testing ground for the generalized SMRK framework.
+In this chapter we specialize the general construction to Dirichlet characters and analyze the
+resulting operator-theoretic features.
+
+11.2 Dirichlet Characters
+
+Let χ be a Dirichlet character modulo q. The associated Dirichlet L-function is defined formally
+by ∑ χ(n) ∏(
+
+L(s, χ) = = 1− χ(p)p−s)−1
+, (12.57)
+
+s
+n≥1 n p
+
+where χ(p) = 0 for primes dividing q.
+In this setting, the degree of the L-function is one, but local data are nontrivial due to the
+presence of phases.
+
+11.3 Local Data for Dirichlet Characters
+
+For primes p ∤ q, the local matrix reduces to the scalar
+
+Ap = χ(p). (12.58)
+
+For primes p | q, the local factor is trivial and contributes no prime shift. These primes are
+ramified and require special treatment.
+
+11.4 Arithmetic Hilbert Space
+
+Since the degree is one, internal spaces Vp and Vn are one-dimensional for all n. Arithmetic
+states are therefore scalar-valued functions ψ(n), as in the zeta-function case.
+However, the action of prime shifts is modified by character values.
+
+286
+
+
+
+11.5 Decorated Prime Shifts
+
+The multiplicative prime-shift operator {acts by
+
+(Spψ)(n) = χ(p)ψ(n/p), p | n, p ∤ q, (12.59)
+0, otherwise.
+
+The adjoint shift is given by {
+(S∗
+pψ)(n) = χ(p)ψ(pn), p ∤ q, (12.60)
+
+0, p | q.
+
+These operators reduce to the scalar SMRK shifts when χ is trivial.
+
+11.6 Generalized von Mangoldt Function
+
+For Dirichlet L-functions, the generalized von Mangoldt function takes the form
+Λχ(pm) = χ(p)m log p, (12.61)
+
+and vanishes on integers that are not prime powers.
+This function governs the prime-power side of explicit formulae.
+
+11.7 Hamiltonian for Dirichlet Characters
+
+The SMRK Hamiltonian associated with∑χ is given formally by
+1( )
+
+Hχ = Sp + S∗ +
+p p Vχ, (12.62)
+
+p∤q
+
+where Vχ contains the logarithmic confinement and diagonal arithmetic terms.
+Ramified primes p | q contribute only through finite-rank modifications.
+
+11.8 Renormalization and Self-Adjointness
+
+Renormalization proceeds exactly as in the scalar case. The divergence of the prime sum is scalar
+and independent of the character χ.
+The resulting self-adjoint operator H̃χ differs from the zeta-case Hamiltonian by bounded phase
+factors in the prime shifts.
+
+11.9 Spectral Properties
+
+All spectral properties established for the general SMRK Hamiltonian apply to H̃χ:
+• compact resolvent,
+• purely discrete spectrum,
+• logarithmic localization of eigenfunctions,
+• quadratic growth of eigenvalues.
+
+The presence of character phases affects fine spectral correlations but not global spectral structure.
+
+287
+
+
+
+11.10 Explicit Formula Interface
+
+Trace expansions yield∑explicit formulae of the form
+
+f( (χ) ∑∑
+λk ) = Bχ(f) + χ(p)m log p f̂(m log p), (12.63)
+
+k p∤q m≥1
+
+where { (χ)
+λk } are eigenvalues of H̃χ.
+
+This reproduces the expected structure of explicit formulae for Dirichlet L-functions.
+
+11.11 Interpretation
+
+Dirichlet characters introduce arithmetic phases into prime dynamics without altering the
+dimensionality of the internal space. This highlights the flexibility of the SMRK framework:
+nontrivial arithmetic information can be encoded purely through decorated prime shifts.
+
+11.12 Summary
+
+In this chapter we have:
+• specialized the SMRK framework to Dirichlet L-functions,
+• defined character-decorated prime-shift operators,
+• constructed the associated Hamiltonian,
+• analyzed spectral and renormalization properties,
+• derived the explicit formula interface.
+
+The next chapter extends these ideas to automorphic L-functions with genuinely higher-dimensional
+local data.
+
+12 Automorphic L-Functions
+
+12.1 Motivation
+
+Automorphic L-functions represent the most structured and representation-theoretic class within
+the landscape of L-functions. Their local data arise from automorphic representations of reductive
+groups and carry genuinely higher-dimensional internal degrees of freedom.
+This chapter explains how automorphic L-functions fit naturally into the SMRK framework and
+how their rich local structure is reflected in operator dynamics.
+
+12.2 Automorphic Representations and Local Factors
+
+Let π be an automorphic representation of a reductive group over the adeles. The associated
+standard L-function admits an Euler product ∏
+
+L(s, π) = Lp(s, π), (12.64)
+p
+
+with local factors of the form (
+Lp(s, π) = det I −Ap(π) p−s)−1
+
+. (12.65)
+
+288
+
+
+
+Here Ap(π) is a matrix whose eigenvalues encode the Satake parameters of the representation at
+the prime p.
+
+12.3 Internal Spaces and Satake Parameters
+
+For automorphic L-functions of degree d, the local internal spaces
+V ∼p = Cd (12.66)
+
+carry an action of the local matrix Ap(π).
+The eigenvalues of Ap(π), often denoted by {αp,1, . . . , αp,d}, determine both the Euler factors
+and the generalized von Mangoldt weights.
+
+12.4 Ramification and Local Modification
+
+At almost all primes, the representation π is unramified and the local data are uniformly bounded.
+At ramified primes, the structure of Ap(π) may change and the local internal space may differ.
+Within the SMRK framework, ramified primes produce only finite-rank modifications of the
+Hamiltonian. These do not affect renormalization, compactness, or asymptotic spectral behavior.
+
+12.5 Prime Shifts with Automorphic Data
+
+Decorated prime-shift operators act on arithmetic states by combining arithmetic multiplication
+or division with the action of Ap(π) on internal degrees of freedom.
+This action implements the local representation-theoretic content of π at the level of arithmetic
+dynamics.
+
+12.6 Hamiltonian for Automorphic L-Functions
+
+The SMRK Hamiltonian associated wi∑th π is defined formally by
+
+Hπ = 1(
+S(π) ( ) )+ π ( 2
+
+p p + S π ∗
+p V , 1 .67)
+
+p∈P
+
+where (π)
+Sp denotes the prime-shift operator decorated with automorphic local data, and Vπ is
+
+the diagonal potential incorporating logarithmic confinement.
+
+12.7 Renormalization and Self-Adjointness
+
+Renormalization proceeds exactly as in the general L-function case. The divergence of the prime
+sum is scalar and independent of the representation π.
+The resulting renormalized operator H̃π is self-adjoint, bounded from below, and has compact
+resolvent.
+
+12.8 Spectral Structure
+
+The spectrum of H̃π consists of discrete eigenvalues of finite multiplicity, diverging to infinity.
+Internal multiplicities arising from the representation π contribute to degeneracies but do not
+alter global spectral growth.
+Eigenfunctions remain logarithmically localized in the arithmetic variable.
+
+289
+
+
+
+12.9 Generalized von Mangoldt Weights
+
+For automorphic L-functions, the generalized von Mangoldt function takes the form
+
+∑d
+Λπ(pm) = αmp,j log p, (12.68)
+
+j=1
+
+where {αp,j} are the Satake parameters of π.
+These weights govern the prime-power side of explicit formulae derived from trace objects.
+
+12.10 Explicit Formula Interface
+
+Trace expansions of H̃π∑yield identities of the form
+
+f( (π) ∑ ∑
+λk ) = Bπ(f) + Λπ(pm) f̂(m log p), (12.69)
+
+k p∈Pm≥1
+
+which mirror the structure of explicit formulae for automorphic L-functions.
+The dependence on π enters exclusively through the local Satake parameters.
+
+12.11 Representation-Theoretic Interpretation
+
+Within the SMRK framework, automorphic L-functions are realized as arithmetic Hamiltonians
+whose internal degrees of freedom carry representation-theoretic data.
+This provides a concrete operator-theoretic interpretation of automorphic local data and unifies
+them with prime-generated arithmetic dynamics.
+
+12.12 Summary
+
+In this chapter we have:
+• incorporated automorphic local data into the SMRK framework,
+• defined prime-shift operators decorated with Satake parameters,
+• constructed the associated Hamiltonian,
+• analyzed renormalization and spectral properties,
+• derived explicit formula interfaces for automorphic L-functions.
+
+This completes the extension of the SMRK Hamiltonian to general classes of L-functions.
+The appendices collect technical details and numerical protocols supporting the constructions
+developed in this document.
+
+13 Conclusion and Outlook
+
+13.1 Summary of the Construction
+
+In this document we have developed a unified operator-theoretic framework for L-functions
+based on the SMRK Hamiltonian. Starting from the arithmetic structure of the Riemann zeta
+
+290
+
+
+
+function, we systematically extended the construction to general L-functions by incorporating
+local representation data and internal degrees of freedom.
+The resulting framework replaces Dirichlet series and analytic continuation by a self-adjoint
+operator acting on an arithmetic Hilbert space. Prime dynamics are implemented by decorated
+prime-shift operators, while diagonal potentials provide logarithmic confinement and arithmetic
+forcing.
+
+13.2 Renormalization and Self-Adjointness
+
+A central technical result is that the divergence arising from infinite prime sums is scalar in form
+sense and can be removed by renormalization. This leads to a closed, semi-bounded quadratic
+form and a unique self-adjoint realization of the SMRK Hamiltonian.
+The construction is robust: it is stable under variation of local arithmetic data, under inclusion
+of ramified primes, and under changes of renormalization scheme up to unitary equivalence.
+
+13.3 Spectral Structure
+
+The renormalized SMRK Hamiltonian has compact resolvent and purely discrete spectrum. Eigen-
+values diverge quadratically, and eigenfunctions are logarithmically localized in the arithmetic
+variable.
+These properties hold uniformly across the entire class of L-functions considered, from Dirichlet
+characters to automorphic representations with higher-dimensional local data.
+
+13.4 Trace Objects and Explicit Formulae
+
+Trace objects associated with the SMRK Hamiltonian provide the primary analytic interface
+between spectral and arithmetic data. Heat kernels, resolvents, and weighted traces admit both
+spectral expansions and arithmetic expansions.
+Generalized von Mangoldt functions emerge naturally as the weights of prime-power contributions
+associated with closed arithmetic paths. This yields explicit-formula interfaces that mirror classical
+explicit formulae, but arise purely from operator theory without analytic continuation.
+
+13.5 Symmetry Principles
+
+Functional-equation analogues appear as consequences of intrinsic operator symmetries, notably
+logarithmic inversion and local gauge invariance of internal degrees of freedom. These symmetries
+constrain trace identities and induce dualities between spectral and arithmetic contributions.
+The framework thus realizes the spirit of the Hilbert–Pólya philosophy at the level of operator
+dynamics and trace calculus, while remaining agnostic about the direct identification of spectral
+parameters with classical zero sets.
+
+13.6 Special Cases and Universality
+
+Dirichlet L-functions and automorphic L-functions fit naturally into the same architecture.
+Differences between these cases are encoded entirely in local matrices and internal spaces, while
+the global operator structure remains fixed.
+This universality suggests that the SMRK Hamiltonian captures a common arithmetic skeleton
+underlying diverse classes of L-functions.
+
+291
+
+
+
+13.7 Limitations
+
+The results presented here do not constitute proofs of classical conjectures such as the Riemann
+Hypothesis. No claim is made that the spectrum of the SMRK Hamiltonian coincides with the
+zero sets of L-functions.
+Instead, the framework should be viewed as complementary: it provides a rigorous, self-adjoint
+operator setting in which arithmetic explicit-formula structures arise naturally and transparently.
+
+13.8 Future Directions
+
+Several directions for further research emerge naturally:
+• refinement of numerical probes and large-scale spectral experiments,
+• investigation of level statistics and symmetry classes,
+• extension to families of L-functions and parameter-dependent Hamiltonians,
+• deeper analysis of gauge symmetries and representation-theoretic constraints,
+• exploration of connections with adelic trace formulae and noncommutative geometric
+
+frameworks.
+These directions point toward a broader operator-based perspective on arithmetic spectral theory.
+
+13.9 Final Remark
+
+The SMRK Hamiltonian provides a concrete realization of arithmetic dynamics driven by prime
+structure and local representation data. By placing L-functions within a self-adjoint operator
+framework, it opens a pathway toward a spectral understanding of arithmetic that is both
+conceptually transparent and analytically controlled.
+This concludes the document.
+
+292
+
+
+
+Appendix A
+
+A.1 General Euler Factors and Local Parameter Structures
+
+A.1.1 Purpose of the Appendix
+
+This appendix collects the formal definitions and structural properties of local Euler factors
+used in the construction of the SMRK Hamiltonian for general L-functions. The emphasis is on
+operator-ready formulations suitable for prime-local dynamics.
+No analytic continuation assumptions are made; all statements are algebraic or representation-
+theoretic.
+
+A.1.2 Local Euler Factors
+
+Let L(s) be an L-function of degree d. For each prime p, the local Euler factor is given by
+(
+
+Lp(s) = det I −Ap p−s)−1
+, (12.1)
+
+where Ap ∈ Matd×d(C) encodes the local arithmetic data at p.
+The matrix Ap is defined up to similarity transformation and represents intrinsic local information.
+
+A.1.3 Local Eigenvalues and Satake Parameters
+
+Assume that Ap is diagonalizable over C with eigenvalues
+
+{αp,1, . . . , αp,d}. (12.2)
+
+In this case, ∏d (
+Lp(s) = 1− α −s)−1
+
+p,jp . (12.3)
+j=1
+
+The parameters αp,j are referred to as local parameters or Satake parameters.
+
+A.1.4 Boundedness Conditions
+
+For the SMRK Hamiltonian to be well defined, the local parameters must satisfy uniform
+boundedness conditions. A sufficient assumption is the existence of a constant C > 0 such that
+
+|αp,j | ≤ C (12.4)
+
+for all primes p and all indices j.
+This condition ensures that decorated prime-shift operators are uniformly form-bounded after
+weighting by 1/p.
+
+293
+
+
+
+A.1.5 Ramified Primes
+
+At a finite set of primes, called ramified primes, the local factor may differ from the generic form.
+This may include:
+
+• reduction of degree,
+• non-semisimple local matrices,
+• vanishing of certain prime-shift contributions.
+
+Within the SMRK framework, ramified primes are treated by local modification of the corre-
+sponding operators. Since only finitely many primes are involved, such modifications produce
+only finite-rank perturbations.
+
+A.1.6 Tensorial Assembly over Composite Integers
+
+For a composite integer ∏
+n = pνp , (12.5)
+
+p
+
+the associated internal space is constructed as⊗
+Vn = V⊗νp
+
+p . (12.6)
+p|n
+
+Local matrices Ap act on the corresponding tensor factors. This tensorial assembly mirrors the
+multiplicative structure of Euler products.
+
+A.1.7 Determinant Structure and Trace Interpretation
+
+The determinant appearing in Lp(s) corresponds, in the operator framework, to a trace over the
+internal space associated with closed prime-power loops.
+Specifically, contributions of the form Tr(Amp ) arise from m-fold applications of decorated prime-
+shift operators and generate prime-power weights.
+
+A.1.8 Generalized von Mangoldt Weights
+
+The local data determine generalized von Mangoldt weights via
+
+∑d
+ΛL(pm) = Tr(Amp ) log p = αmp,j log p. (12.7)
+
+j=1
+
+These quantities govern the arithmetic side of trace expansions and explicit formulae.
+
+A.1.9 Gauge Invariance of Local Data
+
+Local matrices Ap are defined up to conjugation by unitary transformations on Vp. All trace
+expressions and prime-power weights are invariant under such gauge transformations.
+This invariance ensures that the SMRK Hamiltonian depends only on intrinsic arithmetic data.
+
+294
+
+
+
+A.1.10 Summary
+
+This appendix has:
+• defined general local Euler factors,
+• introduced local parameter matrices and eigenvalues,
+• stated admissibility and boundedness conditions,
+• explained treatment of ramified primes,
+• related determinant structures to trace expressions,
+• derived generalized von Mangoldt weights.
+
+295
+
+
+
+Appendix B
+
+B.1 Numerical Protocol for L-Functions
+
+B.1.1 Scope and Purpose
+
+This appendix describes a numerical protocol for probing spectral and arithmetic features of
+the SMRK Hamiltonian associated with general L-functions. The protocol is designed to be
+implementation-agnostic, reproducible, and compatible with the operator-theoretic framework
+developed in the main text.
+No analytic continuation of L-functions is assumed. All numerical procedures are based on finite
+truncations of prime interactions and standard spectral algorithms.
+
+B.1.2 Finite Prime Cutoff
+
+Numerical computations begin by fixing a prime cutoff P . All prime-indexed sums and operators
+are truncated to primes p ≤ P . The resulting truncated Hamiltonian is
+
+∑ 1( )
+H̃L,P = Sp + S∗ + VL − C(P ), (12.1)
+
+p p
+p∈P
+p≤P
+
+where C(P ) is the renormalization constant.
+Increasing P improves approximation quality while increasing computational cost.
+
+B.1.3 Arithmetic Truncation
+
+In addition to the prime cutoff, arithmetic states are restricted to integers n ≤ N , where N
+is a chosen arithmetic cutoff. The Hilbert space is thus replaced by a finite-dimensional space
+spanned by basis vectors indexed by
+
+{(n, α) : 1 ≤ n ≤ N, α ∈ Vn}. (12.2)
+
+Boundary effects at n = N are controlled by discarding transitions that leave the truncated
+domain.
+
+B.1.4 Matrix Representation
+
+Under the combined cutoffs (P,N), the operator H̃L,P becomes a finite Hermitian matrix. Its
+entries are computed explicitly from:
+
+• prime-shift transitions n↔ pn,
+• internal matrix actions Ap,
+• diagonal potential terms logn and ΛL(n).
+
+Sparse matrix representations are recommended, as prime-shift interactions are local.
+
+296
+
+
+
+B.1.5 Eigenvalue Computation
+
+Standard numerical linear algebra techniques may be used to compute eigenvalues and eigenvectors
+of the truncated Hamiltonian. Suitable methods include:
+
+• Lanczos or Arnoldi iterations for sparse matrices,
+• shift-and-invert strategies for low-lying spectrum,
+• block methods for handling internal degeneracies.
+
+Only the lowest portion of the spectrum is typically stable under truncation.
+
+B.1.6 Convergence Diagnostics
+
+Convergence of spectral quantities is assessed by:
+• increasing the prime cutoff P ,
+• increasing the arithmetic cutoff N ,
+• monitoring stability of low-lying eigenvalues,
+• comparing spectral gaps across truncations.
+
+Eigenvalues that stabilize under simultaneous increases of P and N are interpreted as approxi-
+mations to the true spectrum.
+
+B.1.7 Numerical Trace Objects
+
+Trace objects are approximated numerically by finite sums over computed eigenvalues. For
+example, the heat kernel trace is approximated by
+
+∑K (
+e− P,N)
+
+KL,P,N (t) = tλ
+k , (12.3)
+
+k=1
+
+where (P,N)
+λk are eigenvalues of the truncated Hamiltonian and K is chosen so that omitted terms
+
+are exponentially suppressed.
+
+B.1.8 Extraction of Prime-Power Signals
+
+Arithmetic signatures are extracted by analyzing oscillatory components of trace objects as
+functions of the spectral parameter or time variable t.
+Fourier analysis in the logarithmic variable reveals peaks at frequencies m log p, corresponding to
+prime powers. The amplitudes of these peaks approximate generalized von Mangoldt weights.
+
+B.1.9 Normalization and Scaling
+
+To compare numerical results across different truncations, it is essential to apply consistent
+normalization conventions:
+
+• subtract the same renormalization constant C(P ),
+• rescale energies to account for finite-size effects,
+
+297
+
+
+
+• normalize eigenfunctions with respect to the weighted inner product.
+These steps ensure meaningful comparison of spectral data.
+
+B.1.10 Numerical Stability and Error Sources
+
+Primary sources of numerical error include:
+• truncation of prime sums,
+• truncation of arithmetic domain,
+• boundary effects at large n,
+• finite precision in eigenvalue solvers.
+
+Errors are controlled by systematic truncation studies and by focusing on robust spectral features.
+
+B.1.11 Reproducibility Guidelines
+
+For reproducibility, numerical experiments should record:
+• prime cutoff P ,
+• arithmetic cutoff N ,
+• local data specification Ap,
+• renormalization constant C(P ),
+• numerical solver and precision.
+
+This information suffices to reproduce all numerical results within the SMRK framework.
+
+B.1.12 Summary
+
+This appendix has:
+• defined finite truncation schemes for numerical study,
+• described matrix representations of truncated Hamiltonians,
+• outlined eigenvalue and trace computations,
+• explained extraction of arithmetic signals,
+• identified convergence and stability criteria.
+
+298
+
+
+
+Appendix C
+
+C.1 Reduction to the Riemann Zeta Function
+
+C.1.1 Purpose of the Reduction
+
+This appendix explains how the general SMRK Hamiltonian for L-functions reduces to the
+original zeta-function case when all local data are trivial. The reduction serves as a consistency
+check and clarifies which structural features are universal and which depend on nontrivial local
+representations.
+
+C.1.2 Trivial Local Data
+
+Consider the special case in which the degree of the L-function is one and the local matrices
+satisfy
+
+Ap = 1 (12.1)
+
+for all primes p.
+In this setting, all local Euler factors reduce to
+
+Lp(s) = (1− p−s)−1, (12.2)
+
+and the global L-function coincides with the Riemann zeta function.
+
+C.1.3 Collapse of Internal Spaces
+
+When Ap = 1 for all primes, the local internal spaces Vp are canonically identified with C.
+Consequently, all internal tensor products collapse:
+
+Vn =∼ C (12.3)
+
+for all integers n.
+Arithmetic states reduce to scalar-valued functions ψ(n).
+
+C.1.4 Prime-Shift Operators
+
+In the trivial-data case, decorated prime-shift operators reduce to the scalar shifts
+{
+
+(Spψ)(n) = ψ(n/p), p | n, (12.4)
+0, otherwise,
+
+and their adjoints act by
+(S∗
+pψ)(n) = ψ(pn). (12.5)
+
+These operators coincide with those used in the original SMRK construction for the zeta function.
+
+299
+
+
+
+C.1.5 Hamiltonian Reduction
+
+The formal Hamiltonian becomes ∑ 1( )
+Hζ = Sp + S∗ + 2 6
+
+p p Vζ , (1 . )
+p∈P
+
+where Vζ is the diagonal logarithmic potential.
+This is precisely the SMRK Hamiltonian associated with the Riemann zeta function.
+
+C.1.6 Renormalization
+
+The divergence structure of the prime sum is unchanged by the reduction. Renormalized quadratic
+forms and the resulting self-adjoint operator coincide with those obtained in the zeta-function
+setting.
+Thus the renormalization procedure is universal and independent of local representation data.
+
+C.1.7 Spectral Properties
+
+All spectral properties established in the general theory reduce to the known properties of the
+zeta-case Hamiltonian:
+
+• compact resolvent,
+• purely discrete spectrum,
+• quadratic growth of eigenvalues,
+• logarithmic localization of eigenfunctions.
+
+This confirms consistency of the generalized framework.
+
+C.1.8 Generalized von Mangoldt Function
+
+In the trivial-data case, the generalized von Mangoldt function reduces to the classical von
+Mangoldt function:
+
+Λζ(pm) = log p. (12.7)
+Trace expansions and explicit formulae therefore reproduce the prime-power structure familiar
+from the classical theory.
+
+C.1.9 Explicit Formula Interface
+
+The explicit formula interface derived in the general case specializes to the zeta-function explicit
+formula, with spectral sums over SMRK eigenvalues replacing sums over nontrivial zeros.
+This specialization provides a clear bridge between the general operator framework and the
+original SMRK formulation.
+
+C.1.10 Conceptual Interpretation
+
+The reduction shows that all additional structure in the general L-function case arises from
+nontrivial local data. The arithmetic backbone—prime-generated dynamics, renormalization,
+and confinement—remains unchanged.
+
+300
+
+
+
+This highlights the role of the Riemann zeta function as the universal base point of the SMRK
+framework.
+
+C.1.11 Summary
+
+This appendix has:
+• shown how the general SMRK Hamiltonian reduces to the zeta case,
+• demonstrated collapse of internal spaces,
+• recovered scalar prime-shift operators,
+• verified consistency of renormalization and spectral properties,
+• identified the classical von Mangoldt function as a special case.
+
+301
+
+
+
+Appendix D
+
+D.1 Numerical Experiments for Automorphic Families
+
+D.1.1 Objective
+
+This appendix outlines numerical experiments designed to probe spectral and arithmetic features
+of the SMRK Hamiltonian associated with automorphic L-functions. The focus is on family-level
+behavior rather than on individual representations, with the goal of identifying stable patterns
+under variation of local data.
+All experiments follow the numerical protocol described in Appendix B.
+
+D.1.2 Choice of Automorphic Families
+
+Numerical studies are organized around families of automorphic representations {πκ} indexed by
+a discrete parameter κ. Typical examples include:
+
+• varying weight or level in GL(2) cusp forms,
+• twists by finite-order characters,
+• families with fixed degree and bounded conductor.
+
+Within a family, local matrices Ap(πκ) vary coherently with κ, while the global operator archi-
+tecture remains unchanged.
+
+D.1.3 Local Data Sampling
+
+For numerical feasibility, local data are specified explicitly for primes p ≤ P . At unramified
+primes, the matrices Ap(πκ) are constructed from prescribed Satake parameters. At ramified
+primes, local contributions are either omitted or modeled by finite-rank modifications.
+Consistency across the family is ensured by fixing normalization conventions for all local matrices.
+
+D.1.4 Truncated Hamiltonians
+
+For each family member πκ, a truncated Hamiltonian
+H̃πκ,P,N (12.1)
+
+is constructed using the same prime cutoff P and arithmetic cutoff N .
+This uniform truncation allows direct comparison of spectral data across different representations
+within the family.
+
+D.1.5 Low-Lying Spectrum
+
+Numerical experiments focus primarily on the low-lying eigenvalues
+{ (κ)
+λk }
+
+K
+k=1, (12.2)
+
+where K is chosen such that eigenvalues are stable under truncation.
+Comparisons are made between:
+
+302
+
+
+
+• absolute eigenvalue positions,
+• normalized spacings between consecutive eigenvalues,
+• multiplicities induced by internal degrees of freedom.
+
+D.1.6 Spectral Statistics
+
+To study collective behavior, spectral spacings are rescaled by local mean density and aggregated
+across the family. Empirical distributions of nearest-neighbor spacings provide insight into
+symmetry classes and correlations.
+Such statistics are compared qualitatively across different automorphic families.
+
+D.1.7 Trace-Based Probes
+
+In addition to direct spectral analysis, trace objects are evaluated numerically. For each πκ,
+quantities such as
+
+Kπκ(t) = Tr e−tH̃πκ (12.3)
+are approximated using truncated spectra.
+Family averages of trace objects smooth representation-specific fluctuations and highlight sys-
+tematic arithmetic contributions.
+
+D.1.8 Prime-Power Signal Extraction
+
+Oscillatory components of trace objects are analyzed via Fourier methods in the logarithmic
+variable. Peaks at frequencies m log p are identified and compared across family members.
+The stability of peak locations and relative amplitudes across the family provides numerical
+evidence for the universality of generalized von Mangoldt weights.
+
+D.1.9 Family Averaging
+
+To suppress noise and truncation artifacts, numerical quantities are averaged over the family index
+κ. Averaged spectra and traces reveal structures that are not visible at the level of individual
+representations.
+This averaging procedure mirrors classical approaches to families of L-functions, but is imple-
+mented entirely at the operator level.
+
+D.1.10 Sensitivity to Local Variations
+
+Experiments include controlled perturbations of local data at selected primes. The resulting
+changes in spectral data are compared with theoretical expectations for finite-rank perturbations.
+Observed stability of global spectral features under such perturbations supports the robustness
+of the SMRK construction.
+
+D.1.11 Limitations of Numerical Experiments
+
+Numerical experiments are limited by finite truncation in both primes and arithmetic domain.
+As a result:
+
+303
+
+
+
+• only low-lying spectral data are reliable,
+• fine arithmetic correlations may be obscured,
+• asymptotic regimes are inaccessible.
+
+Results should therefore be interpreted qualitatively rather than as precise quantitative tests.
+
+D.1.12 Interpretation
+
+Numerical experiments for automorphic families suggest that the SMRK Hamiltonian captures
+universal arithmetic features across broad classes of representations. While individual spectra
+vary, family-level behavior exhibits remarkable stability.
+This supports the view that the operator framework encodes intrinsic arithmetic structure
+independent of representation-specific details.
+
+D.1.13 Summary
+
+This appendix has:
+• outlined numerical experiments for automorphic families,
+• described construction of truncated Hamiltonians across families,
+• analyzed spectral and trace-based observables,
+• investigated stability under local perturbations,
+• highlighted universality at the family level.
+
+304
